@@ -1,0 +1,289 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 2.5rem 1rem;
+      background-color: #E8FFF4;
+      color: #263e36;
+      font-family: "Inter", "Microsoft YaHei", "PingFang SC", sans-serif;
+      font-size: 1rem;
+      line-height: 1.75;
+      text-align: center;
+    }
+
+    /* 作业指定的页面容器 */
+    .page {
+      display: inline-block;
+      background-color: #E8FFF4;
+      box-shadow: 0 0 30px rgba(80, 58, 35, 0.25);
+      text-align: left;
+      max-width: 720px;
+    }
+
+    /* 并集选择器 */
+    h1, h2, h3, h4, h5, h6 {
+      margin: 0 0 0.65rem;
+      color: #173f34;
+      font-family: "Baskervville", "Songti SC", SimSun, Georgia, serif;
+      line-height: 1.25;
+    }
+
+    h2, h3 {
+      font-size: 1.45rem;
+    }
+
+    p {
+      margin: 0 0 0.85rem;
+    }
+
+    .cover {
+      padding: 2.5rem 2.5rem 2.15rem;
+      border-bottom: 4px solid #c8a567;
+      background: radial-gradient(ellipse at 88% 15%, #57634a 0%, #23473d 41%, #173831 78%);
+      color: #f3f9f4;
+    }
+
+    .cover h1 {
+      margin-bottom: 0.25rem;
+      color: #fff8e8;
+      font-size: clamp(2rem, 7vw, 3.1rem);
+    }
+
+    .organizer {
+      margin-bottom: 0.85rem;
+      color: #e8d1a5;
+      font-size: 0.875rem;
+      letter-spacing: 0.09em;
+    }
+
+    .english-title {
+      margin-bottom: 1.2rem;
+      color: #f4dcb0;
+      font-family: "Baskervville", Georgia, serif;
+      font-size: clamp(1.35rem, 4vw, 1.75rem);
+    }
+
+    .event-details {
+      margin: 0;
+      color: #e1f1e8;
+    }
+
+    .intro-section, .signup-section, .link-section, .notice {
+      padding: 1.7rem 2.5rem;
+    }
+
+    .signup-section, .link-section {
+      border-top: 1px solid #bddacd;
+    }
+
+    /* 两种伪元素 */
+    p::first-letter {
+      color: #1b654f;
+      font-weight: 700;
+    }
+
+    div::first-line {
+      letter-spacing: 0.025em;
+    }
+
+    .cover p::first-letter {
+      color: inherit;
+      font-weight: inherit;
+    }
+
+    /* 只强调提示段落 */
+    p#intro {
+      margin: 1.1rem 0 0;
+      padding: 0.65rem 0.9rem;
+      border-left: 4px solid #458775;
+      background-color: #d6f2e4;
+      color: #164b3d;
+      font-size: 1.0625rem;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border: 1px solid #b6d5c7;
+      border-collapse: collapse;
+      background-color: #f8fffb;
+      font-size: 0.9375rem;
+    }
+
+    th, td {
+      padding: 0.68rem 0.75rem;
+      border-bottom: 1px solid #cfe4db;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #d1eee0;
+      color: #173f34;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #f0faf5;
+    }
+
+    td:first-child {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 四个链接伪类按状态排列 */
+    a:link { color: #24557b; }
+    a:visited { color: #684779; }
+    a:hover { color: #143d5d; text-decoration-thickness: 2px; }
+    a:active { color: #8d3142; }
+
+    /* 只匹配 div 内的表格链接 */
+    div table a {
+      font-weight: 700;
+      text-underline-offset: 0.2em;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .actions a {
+      display: inline-block;
+      padding: 0.55rem 0.95rem;
+      border: 1px solid;
+      border-radius: 0.4rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    a.red {
+      border-color: #e3b8b3;
+      background-color: #fff0eb;
+      color: #8d3142;
+    }
+
+    a.blue {
+      border-color: #aac7df;
+      background-color: #edf6ff;
+      color: #24557b;
+    }
+
+    a.red:visited { color: #723146; }
+    a.blue:visited { color: #514474; }
+    a.red:hover { background-color: #f8dfd8; }
+    a.blue:hover { background-color: #dbeefb; }
+    a.red:active, a.blue:active { color: #3f3049; }
+
+    a:focus-visible, #equipment:target {
+      outline: 2px solid #286d5a;
+      outline-offset: 3px;
+    }
+
+    .notice {
+      border-top: 1px solid #bddacd;
+      background-color: #d9f2e7;
+    }
+
+    .notice p:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 1rem 0.65rem;
+      }
+
+      .cover, .intro-section, .signup-section, .link-section, .notice {
+        padding-right: 1rem;
+        padding-left: 1rem;
+      }
+
+      th, td {
+        padding: 0.5rem 0.42rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- 1. 顶部标题区 -->
+    <div class="cover">
+      <p class="organizer">校园打击乐社招新</p>
+      <h1>静夜灯下分享会</h1>
+      <p class="english-title" lang="en">Night Lamp Sharing</p>
+      <p class="event-details">周六 19:00–20:30 · 学生活动中心排练室</p>
+    </div>
+
+    <!-- 2. 活动介绍区 -->
+    <div class="intro-section">
+      <h2 id="intro">活动介绍</h2>
+      <p>找一页鼓谱、一段练习录音，或者一张演出照片。带到灯下，和大家聊聊它怎样改变了你听节奏的方式。</p>
+      <p>我们安排了四场短分享，穿插木箱鼓示范和听众提问。第一次接触打击乐的同学也可以来旁听，在合奏体验里试试自己打节拍。</p>
+      <p id="intro">报名时请准备一个分享主题。每场分享约 8 分钟。</p>
+    </div>
+
+    <!-- 3. 活动报名信息表格区 -->
+    <div class="signup-section">
+      <h3>报名安排示例</h3>
+      <table aria-label="分享会报名信息">
+        <tr>
+          <th scope="col">时段</th>
+          <th scope="col">分享者</th>
+          <th scope="col">分享主题</th>
+          <th scope="col">准备事项</th>
+        </tr>
+        <tr>
+          <td>19:10</td>
+          <td>林悦</td>
+          <td>木箱鼓与拍手的节奏配合</td>
+          <td><a href="#equipment">查看器材</a></td>
+        </tr>
+        <tr>
+          <td>19:25</td>
+          <td>周子扬</td>
+          <td>我的第一份架子鼓练习笔记</td>
+          <td>带一页节奏谱</td>
+        </tr>
+        <tr>
+          <td>19:40</td>
+          <td>陈念</td>
+          <td>从一场校园演出听懂重拍</td>
+          <td>选一段演出录音</td>
+        </tr>
+        <tr>
+          <td>19:55</td>
+          <td>许嘉禾</td>
+          <td>读鼓谱时如何记住切分音</td>
+          <td>带一份练习谱例</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 4. 页面链接区 -->
+    <div class="link-section">
+      <h3>往期活动与咨询</h3>
+      <div class="actions">
+        <a class="red" href="https://ryewhisky0120.github.io/work2/#gallery">查看往期活动照片</a>
+        <!-- 第三次作业在其他仓库时，把下面的 href 改成它的完整访问网址。 -->
+        <a class="blue" href="job3.html">在线咨询活动详情</a>
+      </div>
+    </div>
+
+    <!-- 5. 底部公告区 -->
+    <div class="notice">
+      <h3>活动公告</h3>
+      <p>报名方式<br>通过上方「在线咨询活动详情」联系社团，提供姓名、分享主题和所需器材。</p>
+      <p id="equipment">器材准备<br>现场备有木箱鼓和鼓棒。需要展示谱例的同学请带一份纸质或电子版。</p>
+      <p>到场时间<br>请在 18:45 到排练室签到。活动期间请将手机调为静音。</p>
+    </div>
+  </div>
+</body>
+</html>
